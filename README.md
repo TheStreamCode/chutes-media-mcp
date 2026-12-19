@@ -152,6 +152,10 @@ release:check` keeps `package.json`, `CHANGELOG.md`, `CITATION.cff` and `server.
 version.
 [`CONTRIBUTING.md`](CONTRIBUTING.md) covers the Windows path caveat and the opt-in live tests.
 
+## Related projects
+
+For a Chutes-native terminal coding agent with built-in image, video, music and speech tools, see [Chutes Build](https://github.com/TheStreamCode/chutes-build).
+
 ## Support
 
 Ask usage questions in [GitHub Discussions](https://github.com/TheStreamCode/chutes-media-mcp/discussions),
