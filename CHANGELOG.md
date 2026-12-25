@@ -8,34 +8,17 @@ All notable changes to this project are documented here. The format is based on
 
 ### Added
 
-- A protocol smoke test (`npm run verify:mcp`) that starts the built stdio server with a
-  placeholder key, checks the MCP handshake, the server version, the instructions and the three
-  tool definitions, and never calls Chutes. CI and the publish workflow run it.
-- A release metadata check (`npm run release:check`) that keeps `package.json`, `CHANGELOG.md`,
-  `CITATION.cff` and `server.json` on the same version and verifies `mcpName` consistency.
-- npm publication through Trusted Publishing (OIDC). The publish workflow now requires the `npm`
-  environment, verifies that the release commit is on `main`, and gates publication on the MCP
-  surface, release metadata, package contents and the runtime dependency audit. A manual dispatch
-  trigger retries an existing release tag without recreating it.
-- An MCP Registry publication workflow using GitHub OIDC, a pinned `mcp-publisher` release and
-  checksum verification. Run it after npm publication so the registry can validate the package.
+- Publication in the official MCP Registry alongside the npm package.
 
 ### Changed
 
 - Upgrade the runtime `zod` dependency to v4. The tool input and output schemas, their validation
   rules, and the error intents are unchanged.
-- Align `@types/node` with the minimum supported runtime (`^20.19.43`) instead of the newer major,
-  so the type surface matches `engines.node`.
-- Normalize the `repository` field to the object form npm expects and point `homepage` at the
-  project README instead of the npm page.
-- CI runs on Node 20, 22 and 24 and now also executes the MCP surface and release metadata checks
-  on every pull request.
-- Documentation, repository metadata and docs linting aligned with the Mikesoft OSS standard.
 
 ### Fixed
 
-- Refresh the runtime dependency lockfile to clear the `body-parser` high advisory and the `qs` and
-  `@hono/node-server` moderate advisories that made the CI audit gate red.
+- Updated runtime dependencies to clear known advisories in `body-parser`, `qs`, and
+  `@hono/node-server`.
 
 ## [2.0.5] - 2026-08-08
 
@@ -50,13 +33,6 @@ All notable changes to this project are documented here. The format is based on
 
 - Add verified package metadata and a `server.json` manifest for publication in the official MCP
   Registry.
-- Add a project-owned social preview that does not reuse Chutes marks or modify the existing logo.
-
-### Changed
-
-- Rework the README around a copy-paste quick start, clearer product positioning, support routes,
-  and a less dominant rendering of the existing project image.
-- Expand npm and GitHub discovery keywords for MCP servers, developer tools, and generative media.
 
 ## [2.0.3] - 2026-08-08
 
@@ -98,19 +74,13 @@ tool/CLI input or result fields changed, and no dependencies were added or updat
 
 - Publish explicit MCP output schemas and duplicate each JSON text result in `structuredContent` for
   clients that support typed tool results. Mark the two read-only tools explicitly non-destructive.
-- Add `AGENTS.md`: a project-specific contributor/AI-agent guide covering the architecture, the real
-  npm scripts, the security-critical code paths, the deliberately pinned dependencies (the coupled
-  `overrides.esbuild` / `allowScripts` pair, `@types/node`, `zod`, `typescript`), the versioning and
-  release procedure, and the protected-branch workflow.
-- Ignore `*.tgz` and `.npmrc` in git, so a local `npm pack` tarball or a token-bearing registry
-  config can no longer be committed by accident.
 
 ## [2.0.1] - 2026-08-01
 
 ### Security
 
 - Replace two polynomial regular-expression operations on configuration and model identifiers with
-  bounded linear scans, resolving the CodeQL findings raised after the 2.0.0 release.
+  bounded linear scans, closing the static-analysis findings reported after the 2.0.0 release.
 
 ## [2.0.0] - 2026-08-01
 
@@ -128,12 +98,9 @@ automations that replace a named output must now opt in with `overwrite` / `--ov
 
 ### Changed
 
-- Add ESLint, Prettier, coverage thresholds, CodeQL, a Node.js 24 CI job, pinned GitHub Actions, and
-  a consolidated `npm run check` quality gate.
-- Update the MCP SDK and development dependencies; override the vulnerable Hono adapter version.
+- Update the MCP SDK and dependencies, including a patched Hono adapter version.
 - Add MCP tool safety annotations and stricter CLI/MCP argument validation.
-- Exclude the repository-only logo from the npm tarball, reducing install size without affecting the
-  runtime or bundled skill.
+- Reduce the npm package size by excluding repository-only assets from the published tarball.
 
 ## [1.2.2] - 2026-07-25
 
@@ -166,10 +133,6 @@ automations that replace a named output must now opt in with `overwrite` / `--ov
   `esbuild >=0.27.3 <0.28.1`). tsup 8.5.1 declares `esbuild ^0.27.0` so npm cannot auto-fix;
   the override is narrow (esbuild only) and will be removed once tsup publishes a release that
   depends on a non-vulnerable esbuild range.
-
-### Changed
-
-- Removed the internal `chutes-media-mcp-project-plan.md` planning document from the public repository; it was never part of the shipped package and only cluttered the source tree.
 
 ## [1.2.0] - 2026-06-21
 
@@ -228,7 +191,8 @@ Initial release.
 - No default models are hardcoded — the catalog changes, so models are always discovered via
   `list_media_models` / `describe_media_model`.
 
-[Unreleased]: https://github.com/TheStreamCode/chutes-media-mcp/compare/v2.0.5...HEAD
+[Unreleased]: https://github.com/TheStreamCode/chutes-media-mcp/compare/v2.1.0...HEAD
+[2.1.0]: https://github.com/TheStreamCode/chutes-media-mcp/compare/v2.0.5...v2.1.0
 [2.0.5]: https://github.com/TheStreamCode/chutes-media-mcp/compare/v2.0.4...v2.0.5
 [2.0.4]: https://github.com/TheStreamCode/chutes-media-mcp/compare/v2.0.3...v2.0.4
 [2.0.3]: https://github.com/TheStreamCode/chutes-media-mcp/compare/v2.0.2...v2.0.3
