@@ -1,7 +1,7 @@
 # Contributing to chutes-media-mcp
 
-Thanks for your interest in improving this project! Contributions of all kinds are welcome — bug
-reports, fixes, new media-kind handling, docs, and tests.
+Contributions of all kinds are welcome: bug reports, fixes, new media-kind handling, docs, and
+tests.
 
 ## Architecture in one minute
 

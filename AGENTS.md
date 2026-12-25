@@ -52,7 +52,7 @@ src/
 2. **Never hardcode a per-model payload.** Chutes models differ wildly, so the flow is always
    `list_media_models` → `describe_media_model` → `generate_media`, validating against the live
    schema fetched at runtime.
-3. Both frontends must stay behaviourally identical. A change to one usually needs the other.
+3. Both frontends must stay behaviorally identical. A change to one usually needs the other.
 4. `stdout` is reserved for the MCP JSON-RPC channel and for the CLI's JSON result. **All logging
    goes to stderr** (`console.error`, `process.stderr.write`).
 
@@ -240,7 +240,7 @@ npm package first, so running it before npm is published fails.
 - Errors: throw `ChutesError` (with an actionable `hint` where useful) or `ConfigError`; both are
   flattened for the user by `present.ts`'s `formatError`. Never leak raw stack traces to the agent.
 - Unit tests (`src/**/*.test.ts`) inject a fake `fetch`/resolver so they run fully offline. Add tests
-  for every behavioural change — the coverage gate will otherwise fail.
+  for every behavioral change — the coverage gate will otherwise fail.
 
 ## Visibility rules
 
@@ -260,6 +260,6 @@ This repository is **public** and MIT-licensed. Consequently:
 2. `npm run verify:mcp` and `npm run release:check` pass.
 3. `npm audit --omit=dev --audit-level=high` is clean.
 4. `npm pack --dry-run` shows the expected 13 files and no source, tests, `.env`, tarball or logo.
-5. Docs updated where behaviour changed: `README.md`, `skill/chutes-media/SKILL.md`,
+5. Docs updated where behavior changed: `README.md`, `skill/chutes-media/SKILL.md`,
    `skill/chutes-media/references/workflow.md`, `SECURITY.md`, `CHANGELOG.md`.
 6. No secrets in the diff; no version literal duplicated; no new dependency without justification.
